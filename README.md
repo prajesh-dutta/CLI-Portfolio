@@ -12,7 +12,7 @@ A fully interactive, responsive Linux terminal-style portfolio built with React,
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
+git clone https://github.com/prajesh-dutta/CLI-Portfolio
 cd portfolio
 
 # Install dependencies
