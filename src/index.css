@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --term-bg: #151515;
+    --term-fg: #b5e853;
+    --term-cursor: #b5e853;
+    --term-fg-secondary: #eaeaea;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Monaco, "Bitstream Vera Sans Mono", "Lucida Console", Terminal, monospace;
+    font-weight: normal;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+    background: var(--term-bg);
+    color: var(--term-fg);
+    overflow: hidden;
+    line-height: 1.5;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer utilities {
+  .terminal-glow {
+    /* Glow effect removed */
+  }
+
+  .cursor-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+
+    0%,
+    50% {
+      opacity: 1;
+    }
+
+    51%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Responsive typography */
+  @media (max-width: 640px) {
+    body {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 641px) and (max-width: 1024px) {
+    body {
+      font-size: 16px;
+    }
+  }
+
+  @media (min-width: 1025px) {
+    body {
+      font-size: 18px;
+    }
+  }
+
+  .scanlines {
+    position: relative;
+    background: radial-gradient(ellipse at center, #151515 0%, #151515 100%);
+  }
+
+  .scanlines::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(0deg,
+        rgba(181, 232, 83, 0.03),
+        rgba(181, 232, 83, 0.03) 1px,
+        transparent 1px,
+        transparent 2px);
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(181, 232, 83, 0.02);
+    pointer-events: none;
+    animation: flicker 0.15s infinite;
+    z-index: 1001;
+  }
+
+  @keyframes flicker {
+    0% {
+      opacity: 0.95;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.95;
+    }
+  }
+
+  .typing-effect {
+    overflow: hidden;
+    border-right: 2px solid var(--term-cursor);
+    white-space: nowrap;
+    animation: typing 2s steps(40) 1s 1 normal both;
+  }
+
+  @keyframes typing {
+    from {
+      width: 0;
+    }
+
+    to {
+      width: 100%;
+    }
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #151515;
+    border-left: 1px solid rgba(181, 232, 83, 0.2);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(181, 232, 83, 0.3);
+    border-radius: 2px;
+    border: 2px solid #151515;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(181, 232, 83, 0.5);
+  }
+
+  /* Selection styling */
+  ::selection {
+    background: rgba(181, 232, 83, 0.3);
+    color: var(--term-fg);
+  }
+
+  /* Input cursor */
+  input {
+    caret-color: var(--term-cursor);
+  }
+
+  /* Prevent text selection on UI elements */
+  .select-none {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+  }
+}
